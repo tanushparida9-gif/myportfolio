@@ -1,0 +1,13 @@
+/node_modules/
+/dist/
+/.vercel/
+/.tmp/
+/.skill-install-stage/
+/UiAnimation/
+/unslop/
+/.agents/skills/faster-whisper-transcriber/
+/.agents/skills/ytdlp/
+.env
+.env.*
+!.env.example
+*.log
