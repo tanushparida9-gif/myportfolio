@@ -1,51 +1,75 @@
+import { useState } from 'react';
 import { skillGroups } from '../data/portfolio.js';
+import { IconArrowUpRight } from './Icons.jsx';
 
 export default function SkillTree({ skills, selectedId, onSelect }) {
+  const [activeGroup, setActiveGroup] = useState('All');
   const byId = new Map(skills.map((skill) => [skill.id, skill]));
-  const selected = byId.get(selectedId);
+
+  const visibleGroups =
+    activeGroup === 'All'
+      ? skillGroups
+      : skillGroups.filter((group) => group.shortName === activeGroup);
 
   return (
-    <div className="skill-system">
-      <div className="skill-tree" aria-label="Interactive skill tree">
-        {skillGroups.map((group, groupIndex) => (
-          <section className="skill-branch" key={group.name}>
-            <div className="branch-heading">
-              <span className="branch-number">0{groupIndex + 1}</span>
-              <h3>{group.name}</h3>
-            </div>
-            <div className="branch-items">
-              {group.ids.map((id, index) => {
-                const skill = byId.get(id);
-                if (!skill) return null;
-                return (
-                  <button
-                    type="button"
-                    className={`skill-node${selectedId === id ? ' is-selected' : ''}`}
-                    key={id}
-                    onClick={() => onSelect(id)}
-                    style={{ '--node-delay': `${index * 35}ms` }}
-                    aria-pressed={selectedId === id}
-                  >
-                    <span className="node-pin" aria-hidden="true" />
-                    <span className="node-copy">
-                      <span className="node-label">{skill.label}</span>
-                      <span className="node-level">{skill.level}</span>
-                    </span>
-                    <span className="node-arrow" aria-hidden="true">↗</span>
-                  </button>
-                );
-              })}
-            </div>
-          </section>
+    <div className="skill-directory">
+      <div className="skill-filters" role="tablist" aria-label="Filter skills by category">
+        {['All', ...skillGroups.map((g) => g.shortName)].map((filter) => (
+          <button
+            type="button"
+            role="tab"
+            key={filter}
+            aria-selected={activeGroup === filter}
+            className={`filter-pill${activeGroup === filter ? ' is-active' : ''}`}
+            onClick={() => setActiveGroup(filter)}
+          >
+            {filter}
+          </button>
         ))}
       </div>
-      <aside className="skill-detail" aria-live="polite" aria-atomic="true">
-        <span className="eyebrow">Selected record</span>
-        <h3>{selected?.label}</h3>
-        <p className="skill-detail-level">{selected?.level}</p>
-        <p>{selected?.evidence}</p>
-        <span className="detail-group">{selected?.group}</span>
-      </aside>
+
+      <div
+        className={`skill-tree${activeGroup !== 'All' ? ' is-single' : ''}`}
+        aria-label="Interactive skill directory"
+      >
+        {visibleGroups.map((group) => {
+          const groupIndex = skillGroups.findIndex((g) => g.name === group.name);
+          return (
+            <section className="skill-branch" key={group.name}>
+              <div className="branch-heading">
+                <span className="branch-number">
+                  {String(groupIndex + 1).padStart(2, '0')}
+                </span>
+                <h3>{group.name}</h3>
+                <span className="branch-count">{group.ids.length}</span>
+              </div>
+              <div className="branch-items">
+                {group.ids.map((id) => {
+                  const skill = byId.get(id);
+                  if (!skill) return null;
+                  const isSelected = selectedId === id;
+                  return (
+                    <button
+                      type="button"
+                      className={`skill-node${isSelected ? ' is-selected' : ''}`}
+                      key={id}
+                      onClick={() => onSelect(id)}
+                      aria-pressed={isSelected}
+                    >
+                      <span className="node-pin" aria-hidden="true" />
+                      <span className="node-copy">
+                        <span className="node-label">{skill.label}</span>
+                        <span className="node-level">{skill.level}</span>
+                      </span>
+                      <IconArrowUpRight className="node-arrow" width={15} height={15} />
+                    </button>
+                  );
+                })}
+              </div>
+            </section>
+          );
+        })}
+      </div>
     </div>
   );
 }

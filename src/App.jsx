@@ -1,170 +1,227 @@
-
-import { useState } from 'react';
-
-import BodyMap from './components/BodyMap.jsx';
-import SkillGlobe from './components/SkillGlobe.jsx';
-import SkillTree from './components/SkillTree.jsx';
-
+import { useEffect, useState } from 'react';
+import LeafletTree from './components/LeafletTree.jsx';
 import {
-  profile,
-  milestones,
-  coursework,
-  skills,
+  IconArrowUp,
+  IconArrowUpRight,
+  IconAward,
+  IconBriefcase,
+  IconChart,
+  IconClose,
+  IconDownload,
+  IconLayers,
+  IconLeaf,
+  IconLinkedIn,
+  IconMail,
+  IconMenu,
+  IconUsers,
+  InterestIcon,
+} from './components/Icons.jsx';
+import {
   achievements,
   activities,
+  coursework,
+  featuredResearch,
+  heroHighlights,
   interests,
+  milestones,
+  profile,
+  scholastics,
 } from './data/portfolio.js';
 
-function Arrow() {
-  return <span aria-hidden="true">↗</span>;
-}
+const NAV_LINKS = [
+  ['#about', 'About'],
+  ['#experience', 'Experience'],
+  ['#research', 'Research'],
+  ['#skills', 'Skills & traits'],
+  ['#education', 'Education'],
+  ['#interests', 'Interests'],
+  ['#contact', 'Contact'],
+];
 
 function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-  const links = [
-    ['#top', 'Home'],
-    ['#about', 'About'],
-    ['#experience', 'Work'],
-    ['#skills', 'Skills'],
-    ['#contact', 'Contact'],
-  ];
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (!menuOpen) return undefined;
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [menuOpen]);
 
   return (
-    <header className="header" id="top">
-      <a className="logo" href="#top">
-        TP<span>.</span>
-      </a>
+    <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
+      <div className="header-inner">
+        <a className="brand" href="#top" aria-label="Tanush Parida — Home">
+          <span className="brand-mark" aria-hidden="true">
+            {profile.initials}
+          </span>
+          <span className="brand-name">{profile.displayName}</span>
+        </a>
 
-      <nav className={menuOpen ? 'navigation open' : 'navigation'}>
-        {links.map(([url, label]) => (
+        <nav
+          id="primary-navigation"
+          className={`navigation${menuOpen ? ' is-open' : ''}`}
+          aria-label="Primary navigation"
+        >
+          {NAV_LINKS.map(([url, label]) => (
+            <a key={label} href={url} onClick={() => setMenuOpen(false)}>
+              {label}
+            </a>
+          ))}
           <a
-            href={url}
-            key={label}
+            className="mobile-resume-link"
+            href={profile.resumeUrl}
+            download={profile.resumeFileName}
             onClick={() => setMenuOpen(false)}
           >
-            {label}
+            <IconDownload width={16} height={16} />
+            Download resume
           </a>
-        ))}
-      </nav>
+        </nav>
 
-      <a className="header-cta" href="#contact">
-        Let's Connect <Arrow />
-      </a>
+        <div className="header-actions">
+          <a
+            className="btn-resume-nav"
+            href={profile.resumeUrl}
+            download={profile.resumeFileName}
+          >
+            <IconDownload width={15} height={15} />
+            Resume
+          </a>
 
-      <button
-        className="mobile-menu"
-        onClick={() => setMenuOpen(!menuOpen)}
-        aria-label="Toggle navigation"
-        aria-expanded={menuOpen}
-      >
-        {menuOpen ? '✕' : '☰'}
-      </button>
+          <button
+            type="button"
+            className="mobile-menu-btn"
+            onClick={() => setMenuOpen((open) => !open)}
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="primary-navigation"
+          >
+            {menuOpen ? <IconClose width={20} height={20} /> : <IconMenu width={20} height={20} />}
+          </button>
+        </div>
+      </div>
     </header>
   );
 }
 
 function Hero() {
+  const [imgSrc, setImgSrc] = useState('/tanush-portrait.png');
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const handleImageError = () => {
+    if (imgSrc === '/tanush-portrait.png') {
+      setImgSrc('/tanush.jpeg');
+    } else {
+      setImgFailed(true);
+    }
+  };
+
   return (
-    <section className="hero">
-      <div className="hero-photo">
-        <img
-          src="/tanush.jpeg"
-          alt="Portrait of Tanush Parida"
-          onError={(event) => {
-            event.currentTarget.style.display = 'none';
-          }}
-        />
+    <section className="hero-band">
+      <div className="container">
+        <div className="hero-leaflet">
+          <div className="hero-copy">
+            <p className="hero-kicker">
+              <IconLeaf width={14} height={14} className="kicker-leaf" />
+              <span>
+                First-year BBA · {profile.specialization} · {profile.academicYear}
+              </span>
+            </p>
 
-        <div className="photo-fallback">
-          <span>TP</span>
-          <small>YOUR PORTRAIT</small>
+            <h1 className="hero-title">
+              Tanush Parida
+              <span className="hero-role">Aspiring investment banking professional</span>
+            </h1>
+
+            <p className="hero-summary">{profile.introduction}</p>
+
+            <div className="hero-actions">
+              <a
+                className="btn btn-primary"
+                href={profile.resumeUrl}
+                download={profile.resumeFileName}
+              >
+                <IconDownload width={16} height={16} />
+                Download resume
+              </a>
+              <a className="btn btn-secondary" href="#skills">
+                Explore skills &amp; traits tree
+                <IconArrowUpRight width={16} height={16} />
+              </a>
+            </div>
+
+            <div className="hero-links">
+              <a href={`mailto:${profile.email}`} className="inline-link">
+                <IconMail width={15} height={15} />
+                <span>{profile.email}</span>
+              </a>
+              <a
+                href={profile.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-link"
+              >
+                <IconLinkedIn width={15} height={15} />
+                <span>LinkedIn</span>
+                <IconArrowUpRight width={13} height={13} />
+              </a>
+            </div>
+          </div>
+
+          <div className="hero-visual">
+            <div className="portrait-stage">
+              <div className="portrait-backdrop" aria-hidden="true" />
+              {!imgFailed ? (
+                <img
+                  className={`portrait-img${imgSrc.endsWith('.jpeg') ? ' is-photo-fallback' : ''}`}
+                  src={imgSrc}
+                  alt="Portrait of Tanush Parida in formal business attire"
+                  width="1054"
+                  height="1065"
+                  onError={handleImageError}
+                />
+              ) : (
+                <div className="portrait-fallback" role="img" aria-label="Tanush Parida initials">
+                  <span>{profile.initials}</span>
+                </div>
+              )}
+            </div>
+          </div>
         </div>
 
-        <div className="photo-caption">
-          <span>01 / PERSONAL PROFILE</span>
-          <span>2026 — 2027</span>
-        </div>
-      </div>
-
-      <div className="hero-content">
-        <span className="eyebrow">
-          BBA STUDENT · FINANCE · RESEARCH
-        </span>
-
-        <h1>
-          Hello, I'm
-          <br />
-          <span>Tanush.</span>
-        </h1>
-
-        <h2>
-          Building a foundation in finance, business and
-          analytical thinking.
-        </h2>
-
-        <p>
-          I'm a first-year BBA student at S P Jain School
-          of Global Management, interested in investment
-          banking, financial research and the intersection
-          of business and technology.
-        </p>
-
-        <div className="hero-buttons">
-          <a className="primary-button" href="#about">
-            Discover My Journey <Arrow />
-          </a>
-
-          <a className="secondary-button" href="#contact">
-            Say Hello
-          </a>
-        </div>
-
-        <div className="hero-social">
-          <a href={`mailto:${profile.email}`} aria-label="Email">
-            Email ↗
-          </a>
-
-          <a
-            href={profile.linkedin}
-            target="_blank"
-            rel="noreferrer"
-          >
-            LinkedIn ↗
-          </a>
+        <div className="hero-metrics" aria-label="Profile highlights">
+          {heroHighlights.map((item) => (
+            <div className="hero-metric" key={item.label}>
+              <span className="metric-label">{item.label}</span>
+              <strong className="metric-value">{item.value}</strong>
+              <span className="metric-meta">{item.meta}</span>
+            </div>
+          ))}
         </div>
       </div>
     </section>
   );
 }
 
-function Marquee() {
-  const items = [
-    'Financial Research',
-    'Investment Banking',
-    'Corporate Finance',
-    'Valuation',
-    'Business Strategy',
-    'Analytical Thinking',
-  ];
-
-  return (
-    <div className="marquee">
-      <div className="marquee-track">
-        {[...items, ...items].map((item, index) => (
-          <span key={`${item}-${index}`}>
-            <i>✦</i> {item}
-          </span>
-        ))}
-      </div>
-    </div>
-  );
-}
-
-function SectionHeading({ label, title, description }) {
+function SectionHeading({ index, label, title, description }) {
   return (
     <div className="section-heading">
-      <span className="eyebrow">{label}</span>
+      <div className="section-index-row">
+        <span className="section-num tabular">{index}</span>
+        <span className="section-rule" aria-hidden="true" />
+        <span className="section-label">{label}</span>
+      </div>
       <h2>{title}</h2>
       {description && <p>{description}</p>}
     </div>
@@ -173,57 +230,56 @@ function SectionHeading({ label, title, description }) {
 
 function About() {
   const facts = [
-    ['01', 'Education', 'Bachelor of Business Administration'],
-    ['02', 'Specialization', 'Finance'],
-    ['03', 'Career direction', 'Investment Banking'],
-    ['04', 'Location', 'Singapore'],
+    ['Degree', `${profile.degree} (1st year)`],
+    ['Institution', profile.institution],
+    ['Specialization', profile.specialization],
+    ['Academic year', profile.academicYear],
+    ['Career direction', profile.careerDirection],
+    ['Prior background', 'Class XII · Science (CBSE, 2026)'],
+    ['Location', profile.location],
   ];
 
   return (
-    <section className="section about-section" id="about">
-      <SectionHeading
-        label="A LITTLE ABOUT ME"
-        title="Curiosity meets ambition."
-        description="A background in science, an education in business, and a growing interest in the financial world."
-      />
+    <section className="section section-paper" id="about">
+      <div className="container">
+        <SectionHeading
+          index="01"
+          label="About me"
+          title="Analytical foundation meets finance ambition"
+          description="Combining a quantitative science background with business education and early equity research experience."
+        />
 
-      <div className="about-grid">
-        <div className="about-story">
-          <span className="large-quote">“</span>
+        <div className="about-grid">
+          <div className="about-narrative">
+            <p className="about-lead">
+              I focus on understanding how businesses create value, how numbers tell a story, and
+              how structured analysis supports sound financial decisions.
+            </p>
+            <p>
+              My academic foundation began in the science stream at Sai International School
+              (CBSE), where mathematics, physics, and chemistry developed disciplined quantitative
+              reasoning. I am now a first-year BBA student specializing in Finance at{' '}
+              {profile.institution} in {profile.location}.
+            </p>
+            <p>
+              My career direction centers on {profile.directionDetail}. Whether analyzing
+              financial statements during an accounting internship or contributing to a valuation
+              report on Keppel Ltd, I aim to bring curiosity, precision, and accountability to every
+              assignment.
+            </p>
+          </div>
 
-          <p className="about-lead">
-            I enjoy understanding how things work —
-            whether it's a scientific concept, a financial
-            model or a business decision.
-          </p>
-
-          <p>
-            My academic journey began with a science
-            background at Sai International School. I am
-            now pursuing a Bachelor of Business
-            Administration at S P Jain School of Global
-            Management, with Finance as my specialization.
-          </p>
-
-          <p>
-            I am particularly interested in investment
-            banking, equity research, valuation and
-            corporate finance. I enjoy combining structured
-            reasoning with curiosity and a willingness to
-            learn.
-          </p>
-        </div>
-
-        <div className="about-facts">
-          {facts.map(([number, label, value]) => (
-            <div className="fact-row" key={number}>
-              <span>{number}</span>
-              <div>
-                <small>{label}</small>
-                <strong>{value}</strong>
-              </div>
-            </div>
-          ))}
+          <aside className="leaflet-sheet ledger-sheet" aria-label="Profile overview">
+            <div className="ledger-head">Profile summary</div>
+            <dl className="ledger-list">
+              {facts.map(([label, value]) => (
+                <div className="ledger-row" key={label}>
+                  <dt>{label}</dt>
+                  <dd>{value}</dd>
+                </div>
+              ))}
+            </dl>
+          </aside>
         </div>
       </div>
     </section>
@@ -231,76 +287,130 @@ function About() {
 }
 
 function Experience() {
+  const items = milestones.filter(
+    (item) => item.type === 'Experience' || item.type === 'Research',
+  );
+
+  const getIcon = (type, index) => {
+    if (type === 'Research') return <IconChart width={17} height={17} />;
+    if (index === 1) return <IconBriefcase width={17} height={17} />;
+    return <IconLayers width={17} height={17} />;
+  };
+
   return (
-    <section className="section work-section" id="experience">
-      <SectionHeading
-        label="EXPERIENCE & RESEARCH"
-        title="Learning through doing."
-        description="Selected experiences, projects and research that have contributed to my academic and professional development."
-      />
+    <section className="section section-tint" id="experience">
+      <div className="container">
+        <SectionHeading
+          index="02"
+          label="Experience"
+          title="Applied research and practical exposure"
+          description="Competitions, internships, and technical work ordered chronologically from most recent."
+        />
 
-      <div className="work-grid">
-        {milestones
-          .filter(
-            (item) =>
-              item.type === 'Experience' ||
-              item.type === 'Research'
-          )
-          .map((item, index) => (
-            <article className="work-card" key={item.title}>
-              <div className="work-card-top">
-                <span>{item.type}</span>
-                <span>{item.year}</span>
-              </div>
-
-              <div className="work-icon">
-                {index === 0 ? '✦' : index === 1 ? '◈' : '↗'}
+        <div className="experience-grid">
+          {items.map((item, index) => (
+            <article className="leaflet-sheet experience-card" key={item.title}>
+              <div className="exp-card-top">
+                <div className="exp-icon">{getIcon(item.type, index)}</div>
+                <div className="exp-meta">
+                  <span className="exp-type">{item.type}</span>
+                  <span className="exp-year tabular">{item.year}</span>
+                </div>
               </div>
 
               <h3>{item.title}</h3>
-
-              <h4>{item.place}</h4>
-
-              <p>{item.detail}</p>
+              <p className="exp-org">{item.place}</p>
+              <p className="exp-detail">{item.detail}</p>
 
               <div className="tag-list">
                 {item.tags.map((tag) => (
-                  <span key={tag}>{tag}</span>
+                  <span className="tag" key={tag}>
+                    {tag}
+                  </span>
                 ))}
               </div>
             </article>
           ))}
+        </div>
       </div>
+    </section>
+  );
+}
 
-      <div className="research-highlight">
-        <div className="research-number">01</div>
+function FeaturedResearch() {
+  const [activeMethodId, setActiveMethodId] = useState(featuredResearch.methods[0].id);
+  const activeMethod =
+    featuredResearch.methods.find((m) => m.id === activeMethodId) ??
+    featuredResearch.methods[0];
 
-        <div className="research-content">
-          <span className="eyebrow">FEATURED RESEARCH</span>
+  return (
+    <section className="section section-paper" id="research">
+      <div className="container">
+        <SectionHeading
+          index="03"
+          label="Featured equity research"
+          title={`${featuredResearch.company} (${featuredResearch.ticker})`}
+          description={`${featuredResearch.program} · ${featuredResearch.role} · Report dated ${featuredResearch.reportDate}`}
+        />
 
-          <h3>CFA Institute Research Challenge</h3>
+        <div className="leaflet-sheet research-sheet">
+          <div className="research-metrics-bar">
+            <div className="research-metric">
+              <span className="research-label">Recommendation</span>
+              <span className="rating-badge">{featuredResearch.recommendation}</span>
+            </div>
+            <div className="research-metric">
+              <span className="research-label">Target price</span>
+              <strong className="research-value tabular">{featuredResearch.targetPrice}</strong>
+            </div>
+            <div className="research-metric">
+              <span className="research-label">Indicated upside</span>
+              <strong className="research-value upside tabular">
+                {featuredResearch.indicatedUpside}
+              </strong>
+            </div>
+            <div className="research-metric">
+              <span className="research-label">Report date</span>
+              <strong className="research-value-sm tabular">{featuredResearch.reportDate}</strong>
+            </div>
+          </div>
 
-          <p>
-            Co-authored an equity research report on
-            Keppel Ltd (SGX: BN4), using discounted cash
-            flow and sum-of-the-parts valuation, alongside
-            peer, scenario and sensitivity analysis.
-          </p>
-
-          <div className="research-stats">
-            <div>
-              <small>RECOMMENDATION</small>
-              <strong>HOLD</strong>
+          <div className="research-body">
+            <div className="research-overview">
+              <h3>Research scope</h3>
+              <p>{featuredResearch.summary}</p>
+              <div className="research-ticker-meta">
+                <span>Exchange: SGX</span>
+                <span>Ticker: BN4</span>
+                <span>5 valuation methods</span>
+              </div>
             </div>
 
-            <div>
-              <small>TARGET PRICE</small>
-              <strong>S$11.91</strong>
-            </div>
+            <div className="research-methods">
+              <div
+                className="method-tabs"
+                role="tablist"
+                aria-label="Valuation methodologies used for Keppel Ltd"
+              >
+                {featuredResearch.methods.map((method) => (
+                  <button
+                    key={method.id}
+                    type="button"
+                    role="tab"
+                    aria-selected={method.id === activeMethodId}
+                    className={`method-tab${method.id === activeMethodId ? ' is-active' : ''}`}
+                    onClick={() => setActiveMethodId(method.id)}
+                  >
+                    {method.shortLabel}
+                  </button>
+                ))}
+              </div>
 
-            <div>
-              <small>INDICATED UPSIDE</small>
-              <strong>13.5%</strong>
+              <div className="method-panel" role="tabpanel" aria-live="polite">
+                <span className="method-role">{activeMethod.role}</span>
+                <h4>{activeMethod.title}</h4>
+                <p>{activeMethod.description}</p>
+              </div>
             </div>
           </div>
         </div>
@@ -309,172 +419,199 @@ function Experience() {
   );
 }
 
-function Skills() {
-  const [selectedId, setSelectedId] = useState(
-    'corporate-finance'
-  );
+function SkillsAndTraits() {
+  const [treeMode, setTreeMode] = useState('all');
 
   return (
-    <section className="section skills-section" id="skills">
-      <SectionHeading
-        label="SKILLS & CAPABILITIES"
-        title="What I'm building."
-        description="A growing set of finance, analytical, technical and communication skills."
-      />
-
-      <div className="skill-globe-layout">
-        <div className="skill-globe">
-          <SkillGlobe
-            skills={skills}
-            selectedId={selectedId}
-            onSelect={setSelectedId}
-          />
-        </div>
-
-        <div className="skill-summary">
-          <span className="eyebrow">SELECTED SKILL</span>
-
-          <h3>
-            {skills.find((item) => item.id === selectedId)?.label}
-          </h3>
-
-          <p>
-            {skills.find((item) => item.id === selectedId)?.evidence}
-          </p>
-
-          <span className="skill-level">
-            {skills.find((item) => item.id === selectedId)?.level}
-          </span>
-        </div>
-      </div>
-
-      <div className="skill-tree-wrap">
-        <h3 className="subheading">Explore the skill tree</h3>
-
-        <SkillTree
-          skills={skills}
-          selectedId={selectedId}
-          onSelect={setSelectedId}
+    <section className="section section-tint" id="skills">
+      <div className="container" id="qualities">
+        <SectionHeading
+          index="04"
+          label="Skills & traits tree"
+          title="Capabilities and working qualities in one taxonomy"
+          description="Branch from core analytical, technical, and communication skills down to the six personal traits shaping how I work. Select any leaf to inspect its verified context."
         />
+
+        <LeafletTree mode={treeMode} onModeChange={setTreeMode} />
       </div>
     </section>
   );
 }
 
 function Education() {
+  const educationItems = milestones.filter((item) => item.type === 'Education');
+
   return (
-    <section className="section education-section" id="education">
-      <SectionHeading
-        label="ACADEMIC BACKGROUND"
-        title="Education & foundations."
-        description="The academic experiences that have shaped my approach to learning."
-      />
+    <section className="section section-paper" id="education">
+      <div className="container">
+        <SectionHeading
+          index="05"
+          label="Education"
+          title="Academic foundations"
+          description="Current undergraduate studies in Singapore following a rigorous science-stream preparation."
+        />
 
-      <div className="education-list">
-        {milestones
-          .filter((item) => item.type === 'Education')
-          .map((item) => (
-            <article className="education-card" key={item.title}>
-              <span className="education-year">{item.year}</span>
-
-              <div>
+        <div className="education-list">
+          {educationItems.map((item) => (
+            <article className="leaflet-sheet education-card" key={item.title}>
+              <div className="education-year tabular">{item.year}</div>
+              <div className="education-content">
                 <h3>{item.title}</h3>
-                <h4>{item.place}</h4>
-                <p>{item.detail}</p>
+                <p className="education-place">{item.place}</p>
+                <p className="education-detail">{item.detail}</p>
                 <div className="tag-list">
                   {item.tags.map((tag) => (
-                    <span key={tag}>{tag}</span>
+                    <span className="tag" key={tag}>
+                      {tag}
+                    </span>
                   ))}
                 </div>
               </div>
             </article>
           ))}
-      </div>
+        </div>
 
-      <div className="coursework">
-        <span className="eyebrow">CURRENT BBA COURSEWORK</span>
+        <div className="education-subgrid">
+          <div className="coursework-block">
+            <div className="subblock-header">
+              <span className="subblock-title">Current BBA coursework</span>
+              <span className="subblock-count tabular">{coursework.length} modules</span>
+            </div>
+            <div className="coursework-grid">
+              {coursework.map(([name, detail], index) => (
+                <article className="coursework-card" key={name}>
+                  <span className="coursework-num tabular">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <h3>{name}</h3>
+                  <p>{detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
 
-        <div className="coursework-grid">
-          {coursework.map(([name, detail], index) => (
-            <article key={name}>
-              <span>0{index + 1}</span>
-              <h3>{name}</h3>
-              <p>{detail}</p>
-            </article>
-          ))}
+          <aside className="leaflet-sheet scholastics-card" aria-label="Scholastic examinations">
+            <span className="subblock-title">Scholastics</span>
+            <h3>Recorded status</h3>
+            <table className="scholastics-table">
+              <thead>
+                <tr>
+                  <th scope="col">Exam / Class</th>
+                  <th scope="col">Status</th>
+                </tr>
+              </thead>
+              <tbody>
+                {scholastics.map(([exam, status]) => (
+                  <tr key={exam}>
+                    <td>{exam}</td>
+                    <td>
+                      <span className="status-pill">{status}</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+            <p className="scholastics-note">
+              Statuses preserved exactly as reported on the supplied resume.
+            </p>
+          </aside>
         </div>
       </div>
     </section>
   );
 }
 
-function PersonalQualities() {
-  const [selected, setSelected] = useState('reason');
-
+function Interests() {
   return (
-    <section className="section qualities-section" id="qualities">
-      <SectionHeading
-        label="BEYOND THE RESUME"
-        title="The person behind the work."
-        description="A few qualities that influence how I approach challenges, collaboration and learning."
-      />
+    <section className="section section-tint" id="interests">
+      <div className="container">
+        <SectionHeading
+          index="06"
+          label="Interests"
+          title="Beyond coursework and models"
+          description="Disciplines, historical subjects, and systems that keep my perspective broad and inquisitive."
+        />
 
-      <BodyMap selected={selected} onSelect={setSelected} />
-    </section>
-  );
-}
-
-function BeyondFinance() {
-  return (
-    <section className="section beyond-section" id="interests">
-      <SectionHeading
-        label="OUTSIDE THE CLASSROOM"
-        title="Things that interest me."
-        description="Curiosity doesn't stop at finance. These are some of the subjects and worlds I enjoy exploring."
-      />
-
-      <div className="interests-grid">
-        {interests.map((item, index) => (
-          <article className="interest-card" key={item.title}>
-            <span className="interest-index">0{index + 1}</span>
-            <div className={`interest-visual visual-${index + 1}`}>
-              {index === 0 ? '⌘' : index === 1 ? '⚓' : '✧'}
-            </div>
-            <h3>{item.title}</h3>
-            <p>{item.detail}</p>
-          </article>
-        ))}
-      </div>
-
-      <div className="achievements-layout">
-        <div>
-          <span className="eyebrow">ACADEMIC ACHIEVEMENTS</span>
-          <h3>Olympiad participation.</h3>
-
-          {achievements.map((item) => (
-            <article className="achievement" key={item.title}>
-              <div>
-                <strong>{item.title}</strong>
-                <small>{item.years}</small>
+        <div className="interests-grid">
+          {interests.map((item, index) => (
+            <article className="leaflet-sheet interest-card" key={item.id}>
+              <div className="interest-card-top">
+                <div className="interest-icon">
+                  <InterestIcon id={item.id} width={18} height={18} />
+                </div>
+                <span className="interest-index tabular">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
               </div>
+              <h3>{item.title}</h3>
               <p>{item.detail}</p>
             </article>
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
 
-        <div>
-          <span className="eyebrow">ACTIVITIES</span>
-          <h3>Community & teamwork.</h3>
+function AchievementsAndActivities() {
+  return (
+    <section className="section section-paper" id="achievements">
+      <div className="container">
+        <SectionHeading
+          index="07"
+          label="Achievements & activities"
+          title="Recognition, debate, and community"
+          description="Academic Olympiad participation alongside sustained extracurricular involvement."
+        />
 
-          {activities.map((item) => (
-            <article className="activity" key={item.title}>
-              <span>✦</span>
-              <div>
-                <strong>{item.title}</strong>
-                <p>{item.detail}</p>
+        <div className="achievements-grid">
+          <div className="leaflet-sheet record-panel">
+            <div className="panel-head">
+              <div className="panel-icon">
+                <IconAward width={17} height={17} />
               </div>
-            </article>
-          ))}
+              <div>
+                <span className="panel-kicker">Academic Olympiads</span>
+                <h3>SOF Olympiad rankings</h3>
+              </div>
+            </div>
+
+            <div className="record-list">
+              {achievements.map((item) => (
+                <article className="record-item" key={item.title}>
+                  <div className="record-item-top">
+                    <strong>{item.title}</strong>
+                    <span className="record-year tabular">{item.years}</span>
+                  </div>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          <div className="leaflet-sheet record-panel">
+            <div className="panel-head">
+              <div className="panel-icon">
+                <IconUsers width={17} height={17} />
+              </div>
+              <div>
+                <span className="panel-kicker">Leadership &amp; community</span>
+                <h3>Activities &amp; clubs</h3>
+              </div>
+            </div>
+
+            <div className="record-list">
+              {activities.map((item) => (
+                <article className="record-item" key={item.title}>
+                  <div className="record-item-top">
+                    <strong>{item.title}</strong>
+                    <span className="record-year">{item.meta}</span>
+                  </div>
+                  <p>{item.detail}</p>
+                </article>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -483,55 +620,65 @@ function BeyondFinance() {
 
 function Contact() {
   return (
-    <footer className="contact-section" id="contact">
-      <div className="contact-main">
-        <span className="eyebrow">LET'S CONNECT</span>
+    <footer className="footer-band" id="contact">
+      <div className="container">
+        <div className="connect-main">
+          <span className="connect-eyebrow">LET'S CONNECT</span>
 
-        <h2>
-          Have an opportunity
-          <br />
-          <span>in mind?</span>
-        </h2>
+          <h2 className="connect-heading">
+            <span className="connect-serif">Have an opportunity</span>
+            <span className="connect-accent">in mind?</span>
+          </h2>
 
-        <p>
-          I'm always interested in meaningful conversations,
-          learning opportunities and professional connections.
-        </p>
+          <p className="connect-copy">
+            I'm always interested in meaningful conversations, learning opportunities
+            and professional connections.
+          </p>
 
-        <a
-          className="primary-button"
-          href={`mailto:${profile.email}`}
-        >
-          Get in touch <Arrow />
-        </a>
-      </div>
+          <a className="btn-connect" href={`mailto:${profile.email}`}>
+            <span>Get in touch</span>
+            <IconArrowUpRight width={15} height={15} />
+          </a>
+        </div>
 
-      <div className="contact-details">
-        <a href={`mailto:${profile.email}`}>
-          <small>EMAIL</small>
-          <strong>{profile.email}</strong>
-          <Arrow />
-        </a>
+        <div className="connect-grid">
+          <a className="connect-item" href={`mailto:${profile.email}`}>
+            <div>
+              <span className="connect-label">EMAIL</span>
+              <strong className="connect-value">{profile.email}</strong>
+            </div>
+            <IconArrowUpRight className="connect-arrow" width={16} height={16} />
+          </a>
 
-        <a
-          href={profile.linkedin}
-          target="_blank"
-          rel="noreferrer"
-        >
-          <small>LINKEDIN</small>
-          <strong>Connect professionally</strong>
-          <Arrow />
-        </a>
-      </div>
+          <a
+            className="connect-item"
+            href={profile.linkedin}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <div>
+              <span className="connect-label">LINKEDIN</span>
+              <strong className="connect-value">Connect professionally</strong>
+            </div>
+            <IconArrowUpRight className="connect-arrow" width={16} height={16} />
+          </a>
+        </div>
 
-      <div className="footer-bottom">
-        <a className="logo" href="#top">
-          TP<span>.</span>
-        </a>
+        <div className="footer-bottom">
+          <div className="footer-brand">
+            <span className="brand-mark" aria-hidden="true">
+              {profile.initials}
+            </span>
+            <span>
+              {profile.displayName} · {profile.title}
+            </span>
+          </div>
 
-        <span>Designed with intention · {profile.displayName}</span>
-
-        <a href="#top">Back to top ↑</a>
+          <a className="back-to-top" href="#top">
+            <span>Back to top</span>
+            <IconArrowUp width={14} height={14} />
+          </a>
+        </div>
       </div>
     </footer>
   );
@@ -539,18 +686,22 @@ function Contact() {
 
 export default function App() {
   return (
-    <div className="portfolio">
+    <div className="portfolio" id="top">
+      <a className="skip-link" href="#main-content">
+        Skip to content
+      </a>
+
       <Header />
 
-      <main>
+      <main id="main-content">
         <Hero />
-        <Marquee />
         <About />
         <Experience />
-        <Skills />
+        <FeaturedResearch />
+        <SkillsAndTraits />
         <Education />
-        <PersonalQualities />
-        <BeyondFinance />
+        <Interests />
+        <AchievementsAndActivities />
       </main>
 
       <Contact />
