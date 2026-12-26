@@ -157,7 +157,7 @@ function Hero() {
                 download={profile.resumeFileName}
               >
                 <IconDownload width={16} height={16} />
-                Résumé
+                Resume
               </a>
               <a className="btn btn-secondary" href="#research">
                 View research
