@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 import { useEffect, useState } from 'react';
 import LeafletTree from './components/LeafletTree.jsx';
 import {
@@ -16,6 +17,15 @@ import {
   IconUsers,
   InterestIcon,
 } from './components/Icons.jsx';
+=======
+
+import { useEffect, useState } from 'react';
+
+import BodyMap from './components/BodyMap.jsx';
+import SkillGlobe from './components/SkillGlobe.jsx';
+import SkillTree from './components/SkillTree.jsx';
+
+>>>>>>> origin/main1
 import {
   achievements,
   activities,
@@ -42,6 +52,7 @@ function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
+<<<<<<< HEAD
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     onScroll();
@@ -57,6 +68,16 @@ function Header() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [menuOpen]);
+=======
+  const links = [
+    ['#top', 'Home'],
+    ['#about', 'About'],
+    ['#timeline', 'Journey'],
+    ['#experience', 'Work'],
+    ['#skills', 'Skills'],
+    ['#contact', 'Contact'],
+  ];
+>>>>>>> origin/main1
 
   return (
     <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
@@ -281,6 +302,39 @@ function About() {
             </dl>
           </aside>
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Journey() {
+  return (
+    <section className="section journey-section" id="timeline">
+      <SectionHeading
+        label="JOURNEY / FIELD NOTES"
+        title="A path in progress."
+        description="A chronological record of the education and experiences described in the resume and profile notes."
+      />
+
+      <div className="journey-map" aria-label="Conceptual journey from science to finance research">
+        <div className="journey-route"><i /><span /><i /><span /><i /></div>
+        <div className="journey-route-labels"><span>SCIENCE<br /><small>FOUNDATIONS</small></span><span>BUSINESS<br /><small>EDUCATION</small></span><span>FINANCE<br /><small>RESEARCH</small></span></div>
+        <p>Conceptual route · no geography implied</p>
+      </div>
+
+      <div className="timeline-list">
+        {milestones.map((item, index) => (
+          <article className="timeline-item" key={`${item.year}-${item.title}`}>
+            <div className="timeline-year"><span>{item.year}</span><i /></div>
+            <div className="timeline-card">
+              <div className="timeline-top"><span>{item.type}</span><span>RECORD / 0{index + 1}</span></div>
+              <h3>{item.title}</h3>
+              <h4>{item.place}</h4>
+              <p>{item.detail}</p>
+              <div className="timeline-tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+            </div>
+          </article>
+        ))}
       </div>
     </section>
   );
@@ -685,6 +739,35 @@ function Contact() {
 }
 
 export default function App() {
+  useEffect(() => {
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const targets = document.querySelectorAll(
+      '.section-heading, .about-story, .fact-row, .work-card, .research-highlight, .skill-globe, .skill-summary, .skill-tree-wrap, .education-card, .coursework-grid article, .body-map-figure, .quality-panel, .interest-card, .achievement, .activity, .contact-main, .contact-details a, .timeline-item, .journey-map, .timeline-list',
+    );
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach((target) => target.classList.add('is-visible'));
+      return undefined;
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -4% 0px' });
+
+    targets.forEach((target, index) => {
+      target.style.setProperty('--reveal-delay', `${(index % 4) * 65}ms`);
+      target.classList.add('scroll-reveal');
+      observer.observe(target);
+    });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <div className="portfolio" id="top">
       <a className="skip-link" href="#main-content">
@@ -696,6 +779,7 @@ export default function App() {
       <main id="main-content">
         <Hero />
         <About />
+        <Journey />
         <Experience />
         <FeaturedResearch />
         <SkillsAndTraits />

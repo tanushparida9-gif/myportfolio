@@ -6,6 +6,7 @@ export default function BodyMap({ selected, onSelect }) {
   const rightQualities = qualities.filter((q) => q.side === 'right');
 
   return (
+<<<<<<< HEAD
     <div className="qualities-layout">
       <div className="body-map-card" aria-label="Interactive map of personal qualities">
         <div className="body-map-side left">
@@ -134,6 +135,34 @@ export default function BodyMap({ selected, onSelect }) {
             );
           })}
         </div>
+=======
+    <div className="body-map-layout">
+      <div className="body-map-figure" aria-label="Interactive map of personal qualities">
+        <svg className="body-silhouette" viewBox="0 0 200 380" role="img" aria-label="Abstract human silhouette with five quality markers">
+          <defs>
+            <linearGradient id="figureTint" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stopColor="#647fa7" stopOpacity=".72" />
+              <stop offset="1" stopColor="#263b5b" stopOpacity=".92" />
+            </linearGradient>
+          </defs>
+          <circle cx="100" cy="46" r="27" fill="url(#figureTint)" stroke="#5275a5" strokeOpacity=".6" />
+          <path d="M73 83 Q100 68 127 83 L146 128 L133 190 L128 258 L139 353 L110 353 L100 271 L90 353 L61 353 L72 258 L67 190 L54 128 Z" fill="url(#figureTint)" stroke="#5275a5" strokeOpacity=".58" strokeWidth="1.4" />
+          <path d="M59 104 L29 182 L42 193 L75 137 M141 104 L171 182 L158 193 L125 137" fill="none" stroke="#3e5e8c" strokeWidth="17" strokeLinecap="round" />
+          <path d="M81 96 L100 117 L119 96 M100 117 L100 246" fill="none" stroke="#aec1dc" strokeOpacity=".3" strokeWidth="1.2" />
+          <path d="M79 201 Q100 186 121 201 M74 250 Q100 265 126 250" fill="none" stroke="#aec1dc" strokeOpacity=".27" strokeWidth="1" />
+        </svg>
+        {qualities.map((quality) => (
+          <button
+            className={`body-marker${active.id === quality.id ? ' is-active' : ''}`}
+            key={quality.id}
+            type="button"
+            style={{ left: `${quality.x}%`, top: `${quality.y}%` }}
+            onClick={() => onSelect(quality.id)}
+            aria-pressed={active.id === quality.id}
+            aria-label={`${quality.label}: ${quality.subtitle}`}
+          ><span>{quality.label}</span></button>
+        ))}
+>>>>>>> origin/main1
       </div>
 
       <div className="quality-panel" aria-live="polite" aria-atomic="true">
