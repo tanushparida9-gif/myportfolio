@@ -55,7 +55,6 @@ export default function SkillGlobe({ skills, selectedId, onSelect }) {
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setClearColor(0x000000, 0);
 
-<<<<<<< HEAD
     // Explicit CSS sizing prevents any feedback loop with ResizeObserver
     renderer.domElement.style.display = 'block';
     renderer.domElement.style.width = '100%';
@@ -72,15 +71,6 @@ export default function SkillGlobe({ skills, selectedId, onSelect }) {
     const fillLight = new THREE.DirectionalLight(0x60a5fa, 1.1);
     fillLight.position.set(3.5, -2, 2);
     scene.add(fillLight);
-=======
-    scene.add(new THREE.AmbientLight(0xb5c8e3, 1.9));
-    const keyLight = new THREE.DirectionalLight(0xdbe8fb, 2.6);
-    keyLight.position.set(-3, 4, 5);
-    scene.add(keyLight);
-    const rimLight = new THREE.PointLight(0x527dbb, 18, 9);
-    rimLight.position.set(2, -1.5, -3);
-    scene.add(rimLight);
->>>>>>> origin/main1
 
     const globe = new THREE.Group();
     globe.rotation.x = 0.14;
