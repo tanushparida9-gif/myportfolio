@@ -28,11 +28,11 @@ export default function SkillGlobe({ skills, selectedId, onSelect }) {
     host.appendChild(renderer.domElement);
     renderer.domElement.setAttribute('aria-hidden', 'true');
 
-    scene.add(new THREE.AmbientLight(0xc8bda9, 1.9));
-    const keyLight = new THREE.DirectionalLight(0xe5c98e, 2.6);
+    scene.add(new THREE.AmbientLight(0xb5c8e3, 1.9));
+    const keyLight = new THREE.DirectionalLight(0xdbe8fb, 2.6);
     keyLight.position.set(-3, 4, 5);
     scene.add(keyLight);
-    const rimLight = new THREE.PointLight(0x6c251f, 18, 9);
+    const rimLight = new THREE.PointLight(0x527dbb, 18, 9);
     rimLight.position.set(2, -1.5, -3);
     scene.add(rimLight);
 
