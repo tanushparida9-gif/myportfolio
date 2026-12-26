@@ -25,7 +25,6 @@ export default function SkillGlobe({skills,selectedId,onSelect}) {
     const [lon,lat] = angles[index];
     const r = rotation.current;
     const center = focused.current !== index;
-    focused.current = index;
     const turn = Math.atan2(Math.sin(-lon-r.yaw), Math.cos(-lon-r.yaw));
     const start = {...r};
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -57,6 +56,7 @@ export default function SkillGlobe({skills,selectedId,onSelect}) {
     }
     function step(now) {
       if(!visible) return;
+      focused.current = index;
       begin ??= now;
       const t = reduced || moving ? 1 : Math.min(1,(now-begin)/550);
       if (moving) r.yaw += Math.min(40,now-(last??now))*.0003;
@@ -105,7 +105,7 @@ export default function SkillGlobe({skills,selectedId,onSelect}) {
     return ()=>{
       cancelAnimationFrame(frame);
       observer.disconnect();
-      if(!last) focused.current=-1;
+
       host.onpointerdown=host.onpointermove=host.onpointerup=host.onpointercancel=null;
     };
   },[skills,index,moving,onSelect]);
@@ -124,7 +124,7 @@ export default function SkillGlobe({skills,selectedId,onSelect}) {
     </div>
     <div className="sphere-tools">
       <span>{hover || 'Drag to rotate · Tap a point'}</span>
-      <button type="button" onClick={()=>setMoving(!moving)}>{moving?'Pause':'Spin'}</button>
+      <button type="button" onClick={()=>{focused.current=index;setMoving(!moving)}}>{moving?'Pause':'Spin'}</button>
     </div>
   </div>;
 }
