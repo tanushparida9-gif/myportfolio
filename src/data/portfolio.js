@@ -11,10 +11,10 @@ export const profile = {
   specialization: 'Finance',
   careerDirection: 'Investment Banking',
   directionDetail:
-    'Investment banking, equity research, corporate finance, valuation, and credit & risk management',
-  headline: 'Building a disciplined foundation in finance and investment banking.',
+    'investment banking, equity research, corporate finance, valuation, and credit risk',
+  headline: 'BBA finance student pursuing investment banking.',
   introduction:
-    'First-year Bachelor of Business Administration student at S P Jain School of Global Management in Singapore (2026–27). A Class XII science background and hands-on equity research have shaped an analytical, evidence-led approach to business and financial markets.',
+    'I study finance at S P Jain School of Global Management in Singapore. I co-authored an equity research report on Keppel Ltd and analyzed financial statements during my internship at ADA & Co.',
   location: 'Singapore',
   email: 'tanushparida9@gmail.com',
   linkedin: 'https://www.linkedin.com/in/tanush-parida-270173435',
@@ -26,8 +26,8 @@ export const profile = {
 
 export const heroHighlights = [
   { label: 'Program', value: 'BBA · Finance', meta: 'S P Jain · 2026–27' },
-  { label: 'Equity Research', value: 'Keppel Ltd', meta: 'SGX: BN4 · HOLD' },
-  { label: 'Target Focus', value: 'Investment Banking', meta: 'Valuation & Analysis' },
+  { label: 'Equity Research', value: 'Keppel Ltd', meta: 'CFA Institute Research Challenge' },
+  { label: 'Accounting Internship', value: 'ADA & Co.', meta: 'Corporate loan analysis · 2026' },
 ];
 
 // Reverse chronological (most recent first)
@@ -38,16 +38,16 @@ export const milestones = [
     title: 'CFA Institute Research Challenge',
     place: 'College Representative · Equity Research Team',
     detail:
-      'Co-authored an equity research report on Keppel Ltd (SGX: BN4), dated 8 October 2026. Issued a HOLD recommendation with a target price of S$11.91 (13.5% indicated upside) using sum-of-the-parts and DCF valuation supported by comparable company, scenario, and sensitivity analysis.',
+      'Represented my college on the team that valued Keppel Ltd (SGX: BN4). Our report combined discounted cash flow and sum-of-the-parts valuations with peer comparisons, scenario analysis and sensitivity testing.',
     tags: ['Keppel Ltd', 'DCF', 'SOTP', 'Equity Research'],
   },
   {
     year: '2026',
     type: 'Experience',
-    title: 'Accounting Internship',
+    title: 'Accounting Intern',
     place: 'ADA & Co. Chartered Accountants',
     detail:
-      'Worked with accounting principles and standards, financial statement analysis, and financial ratios. Analyzed ledgers, trial balances, profit and loss accounts, and balance sheets; completed ratio analysis related to corporate loans and learned the principles of SGST and CGST.',
+      'Analyzed financial ratios for corporate loans. Reviewed ledgers, trial balances, income statements and balance sheets, and studied how state and central GST apply to transactions.',
     tags: ['Financial Statements', 'Ratio Analysis', 'SGST / CGST'],
   },
   {
@@ -56,25 +56,25 @@ export const milestones = [
     title: '3D Design & Digital Fabrication Intern',
     place: 'STPI Labs / Fab Lab',
     detail:
-      'Completed an internship in 3D designing and digital fabrication. Collaborated with the management team on project execution, technical documentation, and process optimization using AutoCAD and Blender.',
+      'Used AutoCAD and Blender for 3D design and digital fabrication. Worked with the management team on project delivery, technical documentation and process improvements.',
     tags: ['AutoCAD', 'Blender', 'Process Optimization'],
   },
   {
     year: '2026–27',
     type: 'Education',
-    title: 'Bachelor of Business Administration (1st Year)',
+    title: 'Bachelor of Business Administration',
     place: 'S P Jain School of Global Management · Singapore',
     detail:
-      'Currently pursuing the BBA degree with a specialization in Finance. Building business, economic, and analytical foundations through core coursework and competitive equity research.',
+      'First-year finance student studying microeconomics, management and business communication alongside the CFA Institute Research Challenge.',
     tags: ['Finance', 'Economics', 'Management'],
   },
   {
     year: '2026',
     type: 'Education',
-    title: 'Class XII · Science & High School Diploma',
+    title: 'Class XII · Science',
     place: 'Sai International School · CBSE, India',
     detail:
-      'Completed the Class XII science stream, building a strong foundation in mathematics, physics, and chemistry along with quantitative reasoning, analytical thinking, and structured problem solving.',
+      'Studied mathematics, physics, chemistry and English before moving into business and finance.',
     tags: ['Mathematics', 'Physics', 'Chemistry'],
   },
 ];
@@ -89,7 +89,7 @@ export const featuredResearch = {
   targetPrice: 'S$11.91',
   indicatedUpside: '13.5%',
   summary:
-    'Co-authored an institutional-style equity research report evaluating Keppel Ltd (SGX: BN4) as part of the CFA Institute Research Challenge team. The valuation combined intrinsic and relative methodologies to arrive at a HOLD recommendation and S$11.91 target price.',
+    'Our team valued Keppel’s businesses separately and compared the results with a cash flow valuation and listed peers. We tested how changes in our assumptions affected the target price. The figures reflect our October 2026 report.',
   methods: [
     {
       id: 'dcf',
@@ -97,7 +97,7 @@ export const featuredResearch = {
       title: 'Discounted Cash Flow (DCF)',
       role: 'Intrinsic Valuation',
       description:
-        'Modeled future cash generation to estimate intrinsic business value, forming one of the core valuation pillars supporting the Keppel Ltd recommendation.',
+        'We discounted projected future cash flows to estimate what Keppel’s operations were worth at the time of the report.',
     },
     {
       id: 'sotp',
@@ -105,7 +105,7 @@ export const featuredResearch = {
       title: 'Sum-of-the-Parts (SOTP)',
       role: 'Multi-Segment Valuation',
       description:
-        'Evaluated Keppel Ltd across its distinct business segments separately and aggregated segment values to better reflect a diversified corporate structure.',
+        'We valued each business segment separately, then added those estimates to calculate a value for the group.',
     },
     {
       id: 'comps',
@@ -113,15 +113,15 @@ export const featuredResearch = {
       title: 'Comparable Company Analysis',
       role: 'Relative Valuation',
       description:
-        'Benchmarked Keppel Ltd against listed peers to cross-check implied valuation multiples and ground the target price in market context.',
+        'We compared Keppel’s valuation multiples with those of listed peers to check how our estimate compared with market prices.',
     },
     {
       id: 'scenario',
       shortLabel: 'Scenario',
       title: 'Scenario Analysis',
-      role: 'Risk Framing',
+      role: 'Upside & Downside',
       description:
-        'Evaluated alternative operating and market assumptions to examine how the investment thesis behaves across upside and downside paths.',
+        'We assessed how stronger or weaker operating and market conditions could change our valuation.',
     },
     {
       id: 'sensitivity',
@@ -129,7 +129,7 @@ export const featuredResearch = {
       title: 'Sensitivity Analysis',
       role: 'Assumption Testing',
       description:
-        'Stress-tested valuation outputs against shifts in key model inputs to identify the primary value drivers behind the S$11.91 target price.',
+        'We varied key inputs to see which assumptions had the greatest effect on our S$11.91 target price.',
     },
   ],
 };
@@ -158,26 +158,26 @@ export const coursework = [
 ];
 
 export const skills = [
-  { id: 'financial-analysis', label: 'Financial analysis & modeling', group: 'Finance', level: 'Resume-listed', evidence: 'CFA Research Challenge equity report; accounting internship exposure to financial statements and ratios.' },
-  { id: 'corporate-finance', label: 'Corporate finance & valuation', group: 'Finance', level: 'Resume-listed', evidence: 'Keppel Ltd (SGX: BN4) report using DCF, SOTP, comparable company, scenario, and sensitivity analysis.' },
-  { id: 'market-risk', label: 'Market research & risk assessment', group: 'Finance', level: 'Resume-listed', evidence: 'Peer, scenario, and sensitivity analysis conducted within equity research.' },
-  { id: 'finance-economics', label: 'Finance & economics', group: 'Finance', level: 'Developing', evidence: 'First-year BBA studies with Finance specialization and Microeconomics coursework.' },
-  { id: 'quant-analysis', label: 'Quantitative & data analysis', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Class XII science background paired with business and financial statement analysis.' },
-  { id: 'mathematics', label: 'Mathematics', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Science stream education and SOF International Mathematics Olympiad rankings (2022–2023).' },
-  { id: 'physics', label: 'Physics', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Class XII CBSE science stream education.' },
-  { id: 'chemistry', label: 'Chemistry', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Class XII CBSE science stream education.' },
-  { id: 'critical-thinking', label: 'Analytical & critical thinking', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Applied across science coursework, accounting analysis, and debate.' },
-  { id: 'problem-solving', label: 'Problem solving & decision making', group: 'Quantitative', level: 'Resume-listed', evidence: 'Science studies, business coursework, and cross-functional internship work.' },
-  { id: 'microsoft-office', label: 'Microsoft Office (Excel, Word, PPT)', group: 'Tools', level: 'Intermediate–Advanced · self-described', evidence: 'Excel financial functions and pivot tables, Word, and PowerPoint for coursework and research.' },
-  { id: 'google-workspace', label: 'Google Workspace', group: 'Tools', level: 'Intermediate–Advanced · self-described', evidence: 'Academic productivity, documentation, and team collaboration.' },
-  { id: 'python', label: 'Python · data & financial scripting', group: 'Technology', level: 'Beginner–Intermediate · self-described', evidence: 'Programming knowledge listed on resume for data and financial scripting.' },
-  { id: 'prompt-engineering', label: 'AI prompt engineering', group: 'Technology', level: 'Intermediate · self-described', evidence: 'Practical AI-assisted research and structured workflows.' },
-  { id: 'vibe-coding', label: 'AI-assisted building', group: 'Technology', level: 'Intermediate · self-described', evidence: 'Hands-on building of web applications and digital tools.' },
-  { id: 'english', label: 'English', group: 'Communication', level: 'Advanced · self-described', evidence: 'Academic writing, presentations, and SOF International English Olympiad ranking (2022).' },
-  { id: 'communication', label: 'Business communication & speaking', group: 'Communication', level: 'Resume-listed', evidence: 'Coursework, executive presentations, and Ignited Minds debate club membership.' },
-  { id: 'collaboration', label: 'Stakeholder collaboration', group: 'Leadership', level: 'Resume-listed', evidence: 'Internship teamwork, school event operations (Unwind & SAITED), and team coursework.' },
-  { id: 'leadership', label: 'Leadership & team coordination', group: 'Leadership', level: 'Resume-listed', evidence: 'Principles of Management coursework and consecutive Chairman’s Club membership.' },
-  { id: 'adaptability', label: 'Adaptability & motivated attitude', group: 'Leadership', level: 'Resume-listed', evidence: 'Transitioning from Class XII science to BBA finance, equity research, and accounting.' },
+  { id: 'financial-analysis', label: 'Financial analysis & modeling', group: 'Finance', level: 'Developing', evidence: 'Reviewed financial statements and calculated corporate loan ratios at ADA & Co. Contributed to the Keppel valuation for the CFA Institute Research Challenge.' },
+  { id: 'corporate-finance', label: 'Corporate finance & valuation', group: 'Finance', level: 'Equity research', evidence: 'Co-authored the Keppel report using cash flow, segment and peer valuations.' },
+  { id: 'market-risk', label: 'Market research & risk', group: 'Finance', level: 'Equity research', evidence: 'Compared Keppel with listed peers and tested scenarios and assumptions in the valuation model.' },
+  { id: 'finance-economics', label: 'Finance & economics', group: 'Finance', level: 'Developing', evidence: 'My BBA studies include finance and microeconomics.' },
+  { id: 'quant-analysis', label: 'Quantitative analysis', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Applied my mathematics background to financial ratios and valuation assumptions.' },
+  { id: 'mathematics', label: 'Mathematics', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Ranked 84th internationally in the 2022 SOF International Mathematics Olympiad and 690th in 2023.' },
+  { id: 'physics', label: 'Physics', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Studied physics in the CBSE science stream through Class XII.' },
+  { id: 'chemistry', label: 'Chemistry', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Studied chemistry in the CBSE science stream through Class XII.' },
+  { id: 'critical-thinking', label: 'Critical thinking', group: 'Quantitative', level: 'Strong · self-described', evidence: 'Compared different approaches to valuing Keppel and explored how changes in assumptions affected the result.' },
+  { id: 'problem-solving', label: 'Problem solving', group: 'Quantitative', level: 'Internship experience', evidence: 'Worked with the STPI Labs team on technical documentation and process improvements.' },
+  { id: 'microsoft-office', label: 'Microsoft Office', group: 'Tools', level: 'Intermediate–Advanced · self-described', evidence: 'Used Excel, Word and PowerPoint for coursework, analysis and presentations.' },
+  { id: 'google-workspace', label: 'Google Workspace', group: 'Tools', level: 'Intermediate–Advanced · self-described', evidence: 'Used shared documents and spreadsheets to collaborate on academic work.' },
+  { id: 'python', label: 'Python', group: 'Technology', level: 'Beginner–Intermediate · self-described', evidence: 'Studied Python programming and am developing my skills in data analysis.' },
+  { id: 'prompt-engineering', label: 'AI prompt engineering', group: 'Technology', level: 'Intermediate · self-described', evidence: 'Write and refine prompts for AI-assisted research and everyday tasks.' },
+  { id: 'vibe-coding', label: 'AI-assisted development', group: 'Technology', level: 'Intermediate · self-described', evidence: 'Use AI coding tools to build websites and applications.' },
+  { id: 'english', label: 'English', group: 'Communication', level: 'Advanced · self-described', evidence: 'Ranked 89th internationally in the 2022 SOF International English Olympiad. My coursework includes business writing and presentations.' },
+  { id: 'communication', label: 'Business communication', group: 'Communication', level: 'Coursework & debate', evidence: 'Studied executive presentations and persuasive writing, and took part in the Ignited Minds debate club.' },
+  { id: 'collaboration', label: 'Collaboration', group: 'Leadership', level: 'Team projects', evidence: 'Co-authored the Keppel report with my college team and helped organize Unwind and SAITED at school.' },
+  { id: 'leadership', label: 'Leadership & coordination', group: 'Leadership', level: 'Coursework & events', evidence: 'Studied planning and team coordination in Principles of Management and helped organize two school events.' },
+  { id: 'adaptability', label: 'Adaptability', group: 'Leadership', level: 'Education & internships', evidence: 'Moved from science and digital fabrication into accounting and equity research.' },
 ];
 
 export const skillGroups = [
@@ -193,7 +193,7 @@ export const qualities = [
     label: 'Curiosity',
     subtitle: 'Curiosity & continuous learning',
     detail:
-      'Driven to understand how complex systems operate — spanning financial markets, history, naval architecture, science, and emerging technology.',
+      'I like tracing how decisions play out over time, from the design of a ship to the way a business invests its capital.',
     anchorX: 50,
     anchorY: 13,
     side: 'left',
@@ -204,7 +204,7 @@ export const qualities = [
     label: 'Analytical Thinking',
     subtitle: 'Structured, quantitative reasoning',
     detail:
-      'Built through a Class XII science foundation and strengthened through DCF, SOTP, peer, scenario, and sensitivity analysis in the Keppel Ltd equity report.',
+      'In our Keppel report, we compared cash flow estimates with the value of individual business segments and with listed peers.',
     anchorX: 50,
     anchorY: 22,
     side: 'right',
@@ -215,7 +215,7 @@ export const qualities = [
     label: 'Attention to Detail',
     subtitle: 'Precision across statements & models',
     detail:
-      'Practiced while reviewing ledgers, trial balances, profit and loss accounts, and balance sheets during the ADA & Co. accounting internship.',
+      'At ADA & Co., I reviewed ledgers, trial balances, income statements and balance sheets as part of my accounting internship.',
     anchorX: 67,
     anchorY: 42,
     side: 'right',
@@ -226,7 +226,7 @@ export const qualities = [
     label: 'Discipline',
     subtitle: 'Consistency over the long term',
     detail:
-      'Reflected in consecutive Chairman’s Club membership from Class V through Class XII alongside sustained participation in academic Olympiads.',
+      'I maintained Chairman’s Club membership from Class V through Class XII and competed in academic Olympiads in 2022 and 2023.',
     anchorX: 50,
     anchorY: 45,
     side: 'left',
@@ -237,7 +237,7 @@ export const qualities = [
     label: 'Teamwork',
     subtitle: 'Collaboration & clear communication',
     detail:
-      'Developed through co-authoring equity research, collaborating with management at STPI Labs, debate in Ignited Minds, and volunteering at Unwind and SAITED.',
+      'I helped organize Unwind and SAITED at school. At university, I worked with my college team to write the Keppel report.',
     anchorX: 35,
     anchorY: 56,
     side: 'left',
@@ -248,7 +248,7 @@ export const qualities = [
     label: 'Adaptability',
     subtitle: 'Cross-disciplinary flexibility',
     detail:
-      'Comfortably moving from physics, AutoCAD, and Blender into corporate finance, accounting standards, and Singapore business studies.',
+      'My first internship involved 3D design and fabrication. In my next one, I learned to analyze accounting records and financial ratios.',
     anchorX: 57,
     anchorY: 70,
     side: 'right',
@@ -309,31 +309,31 @@ export const interests = [
   {
     id: 'history',
     title: 'History',
-    detail: 'Exploring the economic, political, and strategic decisions that have shaped civilizations and institutions.',
+    detail: 'I’m drawn to the political and economic choices behind turning points in history.',
   },
   {
     id: 'naval',
     title: 'Naval Architecture',
-    detail: 'Studying how vessels are engineered, proportioned, and constructed to balance hydrodynamics, endurance, and purpose.',
+    detail: 'I’m fascinated by how a ship’s purpose shapes its hull, proportions and construction.',
   },
   {
     id: 'warships',
     title: 'Warships',
-    detail: 'Following the evolution of naval vessels, fleet design, armor, propulsion, and maritime strategy across eras.',
+    detail: 'I like comparing warships across eras and seeing how armor and propulsion changed naval strategy.',
   },
   {
     id: 'science',
-    title: 'Science',
-    detail: 'Curious about physical sciences and speculative world-building — favorite universes include Dune, Star Wars, and Warhammer 40,000.',
+    title: 'Science Fiction',
+    detail: 'Dune, Star Wars and Warhammer 40,000 are three of my favorite fictional worlds.',
   },
   {
     id: 'technology',
     title: 'Technology',
-    detail: 'Interested in digital workflows, Python scripting, AI-assisted building, and how engineering shapes modern business.',
+    detail: 'I experiment with Python and AI coding tools to build websites and small applications.',
   },
   {
     id: 'markets',
     title: 'Financial Markets',
-    detail: 'Tracking equity valuation, macroeconomic shifts, capital allocation, and how businesses create long-term value.',
+    detail: 'I’m interested in how companies invest their capital and how investors value those decisions.',
   },
 ];

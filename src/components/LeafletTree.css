@@ -1,0 +1,144 @@
+.skill-explorer .leaflet-bar {
+  padding: 12px clamp(10px, 2vw, 24px);
+}
+
+.skill-explorer .leaflet-tabs {
+  flex-wrap: nowrap;
+  width: min(100%, 360px);
+}
+
+.skill-explorer .leaflet-tab {
+  height: auto;
+  flex: 1;
+  padding: 0 4px;
+  min-height: 44px;
+  white-space: nowrap;
+}
+
+.skill-explorer .leaflet-tab span {
+  margin-left: 3px;
+  font-size: 12px;
+  font-weight: 400;
+}
+
+.skill-explorer .leaflet-body {
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+}
+
+.skill-explorer .branch-toggle,
+.skill-explorer .leaf-btn {
+  min-height: 44px;
+  overflow-wrap: anywhere;
+}
+
+.skill-explorer .branch-toggle:hover {
+  background: var(--accent-soft);
+}
+
+.skill-explorer .branch-title,
+.skill-explorer .leaf-text {
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+.skill-explorer .leaf-btn {
+  color: var(--accent);
+}
+
+.skill-explorer .leaf-list[hidden] {
+  display: none;
+}
+
+.skill-explorer .leaf-row {
+  scroll-margin-block: 12px;
+}
+
+.skill-explorer .leaflet-folio {
+  background: var(--navy);
+  padding: clamp(28px, 3vw, 48px);
+  overflow-wrap: anywhere;
+}
+
+.skill-explorer .folio-sticky {
+  position: sticky;
+  top: calc(var(--header-h) + 24px);
+}
+
+.skill-explorer .folio-title-row,
+.skill-explorer .folio-count,
+.skill-explorer .folio-sub {
+  color: #c4d9f8;
+  font-size: 14px;
+}
+
+.skill-explorer .folio-heading {
+  color: white;
+  font-size: clamp(25px, 2.25vw, 34px);
+  margin-block: 12px;
+  text-wrap: balance;
+}
+
+.skill-explorer .folio-detail {
+  color: #edf4ff;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-top: 18px;
+}
+
+.skill-explorer .folio-footer {
+  border-color: #ffffff42;
+}
+
+.skill-explorer .folio-nav-btn {
+  width: 44px;
+  height: 44px;
+  background: transparent;
+  color: white;
+  border-color: #ffffff65;
+}
+
+.skill-explorer .folio-nav-btn:hover {
+  color: var(--navy);
+  background: white;
+}
+
+.skill-explorer .folio-nav-btn:focus-visible {
+  outline-color: white;
+}
+
+.skill-explorer .inline-evidence {
+  display: none;
+}
+
+@media (max-width: 800px), (max-height: 560px) {
+  .skill-explorer .leaflet-body { grid-template-columns: minmax(0, 1fr); }
+  .skill-explorer .leaflet-folio,
+  .skill-explorer .leaf-btn svg { display: none; }
+  .skill-explorer .tree-canvas { padding: 14px 10px; border: 0; }
+  .skill-explorer .trunk-branches { margin-left: 0; padding-left: 12px; }
+  .skill-explorer .tree-branch::before { width: 12px; left: -13px; }
+  .skill-explorer .branch-toggle { padding: 11px 8px; gap: 5px; }
+  .skill-explorer .leaf-list { margin: 0 6px 8px 10px; padding-left: 9px; }
+  .skill-explorer .tree-branch .leaf-list .leaf-row::before { width: 8px; left: -9px; }
+  .skill-explorer .leaf-btn { grid-template-columns: 9px minmax(0, 1fr); padding: 10px 8px; gap: 7px; }
+  .skill-explorer .inline-evidence {
+    display: block;
+    padding: 12px;
+    overflow-wrap: anywhere;
+  }
+  .skill-explorer .folio-sub { color: var(--accent); margin-bottom: 6px; font-size: 13px; }
+  .skill-explorer .folio-detail { color: var(--ink-secondary); font-size: 14px; margin: 0; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .skill-explorer .folio-copy,
+  .skill-explorer .inline-evidence,
+  .skill-explorer .leaf-list:not([hidden]) {
+    animation: show-example 230ms ease-out;
+  }
+}
+
+@keyframes show-example {
+  from { opacity: 0; transform: translateY(5px); }
+  to { opacity: 1; transform: translateY(0); }
+}

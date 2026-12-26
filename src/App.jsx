@@ -9,7 +9,6 @@ import {
   IconClose,
   IconDownload,
   IconLayers,
-  IconLeaf,
   IconLinkedIn,
   IconMail,
   IconMenu,
@@ -21,18 +20,16 @@ import {
   activities,
   coursework,
   featuredResearch,
-  heroHighlights,
   interests,
   milestones,
   profile,
-  scholastics,
 } from './data/portfolio.js';
 
 const NAV_LINKS = [
   ['#about', 'About'],
   ['#experience', 'Experience'],
   ['#research', 'Research'],
-  ['#skills', 'Skills & traits'],
+  ['#skills', 'Skills'],
   ['#education', 'Education'],
   ['#interests', 'Interests'],
   ['#contact', 'Contact'],
@@ -52,16 +49,29 @@ function Header() {
   useEffect(() => {
     if (!menuOpen) return undefined;
     const onKeyDown = (event) => {
-      if (event.key === 'Escape') setMenuOpen(false);
+      if (event.key === 'Escape') {
+        setMenuOpen(false);
+        document.querySelector('.mobile-menu-btn')?.focus();
+      }
+    };
+    const closeOutside = (event) => {
+      if (!event.target.closest('.header')) setMenuOpen(false);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    document.addEventListener('pointerdown', closeOutside);
+    document.addEventListener('focusin', closeOutside);
+    document.querySelector('#primary-navigation a')?.focus({ preventScroll: true });
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.removeEventListener('pointerdown', closeOutside);
+      document.removeEventListener('focusin', closeOutside);
+    };
   }, [menuOpen]);
 
   return (
     <header className={`header${scrolled ? ' is-scrolled' : ''}`}>
       <div className="header-inner">
-        <a className="brand" href="#top" aria-label="Tanush Parida — Home">
+        <a className="brand" onClick={() => setMenuOpen(false)} href="#top" aria-label="Tanush Parida — Home">
           <span className="brand-mark" aria-hidden="true">
             {profile.initials}
           </span>
@@ -132,18 +142,9 @@ function Hero() {
       <div className="container">
         <div className="hero-leaflet">
           <div className="hero-copy">
-            <p className="hero-kicker">
-              <IconLeaf width={14} height={14} className="kicker-leaf" />
-              <span>
-                First-year BBA · {profile.specialization} · {profile.academicYear}
-              </span>
-            </p>
-
-            <h1 className="hero-title">
-              Tanush Parida
-              <span className="hero-role">Aspiring investment banking professional</span>
-            </h1>
-
+            <p className="hero-kicker">BBA · {profile.specialization} <span /> {profile.location}</p>
+            <h1 className="hero-title">Tanush <em>Parida</em></h1>
+            <p className="hero-role">Aspiring investment banker</p>
             <p className="hero-summary">{profile.introduction}</p>
 
             <div className="hero-actions">
@@ -153,10 +154,10 @@ function Hero() {
                 download={profile.resumeFileName}
               >
                 <IconDownload width={16} height={16} />
-                Download resume
+                Résumé
               </a>
-              <a className="btn btn-secondary" href="#skills">
-                Explore skills &amp; traits tree
+              <a className="btn btn-secondary" href="#research">
+                View research
                 <IconArrowUpRight width={16} height={16} />
               </a>
             </div>
@@ -180,6 +181,11 @@ function Hero() {
           </div>
 
           <div className="hero-visual">
+            <svg className="engraving" viewBox="0 0 720 440" fill="none" aria-hidden="true">
+              {Array.from({length: 42}, (_, i) => (
+                <path key={i} d={`M0 ${320+i*1.8} C130 ${330-i*2.7} 172 ${92+i*6} 342 ${242+i*3} S550 ${442-i*7} 720 ${56+i*3.5}`} />
+              ))}
+            </svg>
             <div className="portrait-stage">
               <div className="portrait-backdrop" aria-hidden="true" />
               {!imgFailed ? (
@@ -200,15 +206,15 @@ function Hero() {
           </div>
         </div>
 
-        <div className="hero-metrics" aria-label="Profile highlights">
-          {heroHighlights.map((item) => (
-            <div className="hero-metric" key={item.label}>
-              <span className="metric-label">{item.label}</span>
-              <strong className="metric-value">{item.value}</strong>
-              <span className="metric-meta">{item.meta}</span>
-            </div>
-          ))}
-        </div>
+      </div>
+      <div className="spotlight">
+        <a className="container report-link" href="#research">
+          <div><small>Featured equity research</small><strong>{featuredResearch.company} <span>({featuredResearch.ticker})</span></strong></div>
+          <div><small>{featuredResearch.reportDate}</small><b>{featuredResearch.program}</b></div>
+          <div><small>Target price</small><b>{featuredResearch.targetPrice}</b></div>
+          <div><small>Recommendation</small><b>{featuredResearch.recommendation}</b></div>
+          <span className="report-arrow"><IconArrowUpRight width={23} height={23} /></span>
+        </a>
       </div>
     </section>
   );
@@ -245,30 +251,14 @@ function About() {
         <SectionHeading
           index="01"
           label="About me"
-          title="Analytical foundation meets finance ambition"
-          description="Combining a quantitative science background with business education and early equity research experience."
+          title="From science to finance"
         />
-
         <div className="about-grid">
           <div className="about-narrative">
-            <p className="about-lead">
-              I focus on understanding how businesses create value, how numbers tell a story, and
-              how structured analysis supports sound financial decisions.
-            </p>
-            <p>
-              My academic foundation began in the science stream at Sai International School
-              (CBSE), where mathematics, physics, and chemistry developed disciplined quantitative
-              reasoning. I am now a first-year BBA student specializing in Finance at{' '}
-              {profile.institution} in {profile.location}.
-            </p>
-            <p>
-              My career direction centers on {profile.directionDetail}. Whether analyzing
-              financial statements during an accounting internship or contributing to a valuation
-              report on Keppel Ltd, I aim to bring curiosity, precision, and accountability to every
-              assignment.
-            </p>
+            <p className="about-lead">How much is a business worth, and which assumptions change the answer?</p>
+            <p>In physics and chemistry, I learned to check a model against the evidence. I took that habit into finance, by reading ledgers and financial statements at ADA &amp; Co., and by working on a valuation of Keppel Ltd.</p>
+            <p>For the CFA Institute Research Challenge, our team compared the value of Keppel’s individual businesses with what their future cash flows could support. I want to keep working on questions like these in investment banking.</p>
           </div>
-
           <aside className="leaflet-sheet ledger-sheet" aria-label="Profile overview">
             <div className="ledger-head">Profile summary</div>
             <dl className="ledger-list">
@@ -303,8 +293,7 @@ function Experience() {
         <SectionHeading
           index="02"
           label="Experience"
-          title="Applied research and practical exposure"
-          description="Competitions, internships, and technical work ordered chronologically from most recent."
+          title="Research and internships"
         />
 
         <div className="experience-grid">
@@ -390,6 +379,16 @@ function FeaturedResearch() {
               <div
                 className="method-tabs"
                 role="tablist"
+                onKeyDown={(event) => {
+                  const tabs = Array.from(event.currentTarget.querySelectorAll('button'));
+                  const i = tabs.indexOf(event.target);
+                  const next = { ArrowLeft: (i + tabs.length - 1) % tabs.length,
+                    ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[event.key];
+                  if (next === undefined) return;
+                  event.preventDefault();
+                  tabs[next].focus();
+                  tabs[next].click();
+                }}
                 aria-label="Valuation methodologies used for Keppel Ltd"
               >
                 {featuredResearch.methods.map((method) => (
@@ -397,6 +396,8 @@ function FeaturedResearch() {
                     key={method.id}
                     type="button"
                     role="tab"
+                    id={`method-${method.id}`} aria-controls="method-details"
+                    tabIndex={method.id === activeMethodId ? 0 : -1}
                     aria-selected={method.id === activeMethodId}
                     className={`method-tab${method.id === activeMethodId ? ' is-active' : ''}`}
                     onClick={() => setActiveMethodId(method.id)}
@@ -406,7 +407,7 @@ function FeaturedResearch() {
                 ))}
               </div>
 
-              <div className="method-panel" role="tabpanel" aria-live="polite">
+              <div key={activeMethodId} className="method-panel" id="method-details" aria-labelledby={`method-${activeMethodId}`} role="tabpanel" aria-live="polite">
                 <span className="method-role">{activeMethod.role}</span>
                 <h4>{activeMethod.title}</h4>
                 <p>{activeMethod.description}</p>
@@ -427,9 +428,9 @@ function SkillsAndTraits() {
       <div className="container" id="qualities">
         <SectionHeading
           index="04"
-          label="Skills & traits tree"
-          title="Capabilities and working qualities in one taxonomy"
-          description="Branch from core analytical, technical, and communication skills down to the six personal traits shaping how I work. Select any leaf to inspect its verified context."
+          label="Skills & traits"
+          title="Skills in practice"
+          description="Choose a skill or trait to see where I’ve used it."
         />
 
         <LeafletTree mode={treeMode} onModeChange={setTreeMode} />
@@ -490,31 +491,6 @@ function Education() {
             </div>
           </div>
 
-          <aside className="leaflet-sheet scholastics-card" aria-label="Scholastic examinations">
-            <span className="subblock-title">Scholastics</span>
-            <h3>Recorded status</h3>
-            <table className="scholastics-table">
-              <thead>
-                <tr>
-                  <th scope="col">Exam / Class</th>
-                  <th scope="col">Status</th>
-                </tr>
-              </thead>
-              <tbody>
-                {scholastics.map(([exam, status]) => (
-                  <tr key={exam}>
-                    <td>{exam}</td>
-                    <td>
-                      <span className="status-pill">{status}</span>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-            <p className="scholastics-note">
-              Statuses preserved exactly as reported on the supplied resume.
-            </p>
-          </aside>
         </div>
       </div>
     </section>
