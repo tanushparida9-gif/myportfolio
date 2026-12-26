@@ -1,3 +1,5 @@
+import BodyMap from './components/BodyMap.jsx';
+import { qualities } from './data/portfolio.js';
 import { useEffect, useState } from 'react';
 import LeafletTree from './components/LeafletTree.jsx';
 import {
@@ -27,11 +29,12 @@ import {
 
 const NAV_LINKS = [
   ['#about', 'About'],
-  ['#experience', 'Experience'],
+  ['#experience', 'Journey'],
   ['#research', 'Research'],
   ['#skills', 'Skills'],
   ['#education', 'Education'],
   ['#interests', 'Interests'],
+  ['#qualities', 'Qualities'],
   ['#contact', 'Contact'],
 ];
 
@@ -236,10 +239,10 @@ function SectionHeading({ index, label, title, description }) {
 
 function About() {
   const facts = [
-    ['Degree', `${profile.degree} (1st year)`],
+    ['Degree', `${profile.degree}`],
     ['Institution', profile.institution],
     ['Specialization', profile.specialization],
-    ['Academic year', profile.academicYear],
+    ['Expected graduation', profile.graduation],
     ['Career direction', profile.careerDirection],
     ['Prior background', 'Class XII · Science (CBSE, 2026)'],
     ['Location', profile.location],
@@ -276,6 +279,32 @@ function About() {
   );
 }
 
+function Journey() {
+  const events = [
+    ...milestones.slice().reverse().sort((a,b)=>parseInt(a.year.match(/\d{4}/)[0])-parseInt(b.year.match(/\d{4}/)[0])),
+    { year: profile.graduation, title: 'Expected graduation', place: profile.institution,
+      detail: 'I expect to complete my BBA in Finance in 2030. My career goal is investment banking.' },
+  ];
+  const [index, setIndex] = useState(events.length - 2);
+  const event = events[index];
+  return (
+    <div className="journey" id="timeline">
+      <div className="journey-track" role="group" aria-label="Career timeline">
+        {events.map((entry,i) => (
+          <button type="button" key={entry.title} aria-pressed={index === i}
+            onClick={() => setIndex(i)}>
+            <span>{entry.type === 'Education' ? entry.year.split('–')[0] : entry.year}</span>
+            {entry.type === 'Education' ? (entry.year.includes('–') ? 'BBA begins' : 'Class XII · Science') : entry.type === 'Research' ? 'Keppel research' : entry.title}
+          </button>
+        ))}
+      </div>
+      <div aria-live="polite" className="journey-caption">
+        <article key={index}><h4>{event.title} · {event.place}</h4><p>{event.detail}</p></article>
+      </div>
+    </div>
+  );
+}
+
 function Experience() {
   const items = milestones.filter(
     (item) => item.type === 'Experience' || item.type === 'Research',
@@ -292,10 +321,12 @@ function Experience() {
       <div className="container">
         <SectionHeading
           index="02"
-          label="Experience"
-          title="Research and internships"
+          label="Education &amp; experience"
+          title="My journey"
         />
 
+        <Journey />
+        <h3 className="work-heading">Research and internships</h3>
         <div className="experience-grid">
           {items.map((item, index) => (
             <article className="leaflet-sheet experience-card" key={item.title}>
@@ -425,12 +456,12 @@ function SkillsAndTraits() {
 
   return (
     <section className="section section-tint" id="skills">
-      <div className="container" id="qualities">
+      <div className="container">
         <SectionHeading
           index="04"
           label="Skills & traits"
           title="Skills in practice"
-          description="Choose a skill or trait to see where I’ve used it."
+          description="Rotate the globe or choose a skill in the tree to see how I’ve used it."
         />
 
         <LeafletTree mode={treeMode} onModeChange={setTreeMode} />
@@ -594,6 +625,19 @@ function AchievementsAndActivities() {
   );
 }
 
+function Qualities() {
+  const [selected, setSelected] = useState(qualities[0].id);
+  return (
+    <section className="section section-tint" id="qualities">
+      <div className="container">
+        <SectionHeading index="08" label="Personal qualities" title="How I work"
+          description="Choose a point on the figure to explore a working habit." />
+        <BodyMap selected={selected} onSelect={setSelected} />
+      </div>
+    </section>
+  );
+}
+
 function Contact() {
   return (
     <footer className="footer-band" id="contact">
@@ -678,6 +722,7 @@ export default function App() {
         <Education />
         <Interests />
         <AchievementsAndActivities />
+        <Qualities />
       </main>
 
       <Contact />

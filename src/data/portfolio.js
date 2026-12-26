@@ -5,7 +5,8 @@ export const profile = {
   displayName: 'Tanush Parida',
   initials: 'TP',
   title: 'BBA Student · Finance Specialization',
-  academicYear: '2026–27',
+  academicYear: '2026–2030',
+  graduation: '2030',
   institution: 'S P Jain School of Global Management',
   degree: 'Bachelor of Business Administration',
   specialization: 'Finance',
@@ -25,7 +26,7 @@ export const profile = {
 };
 
 export const heroHighlights = [
-  { label: 'Program', value: 'BBA · Finance', meta: 'S P Jain · 2026–27' },
+  { label: 'Program', value: 'BBA · Finance', meta: 'S P Jain · 2026–2030' },
   { label: 'Equity Research', value: 'Keppel Ltd', meta: 'CFA Institute Research Challenge' },
   { label: 'Accounting Internship', value: 'ADA & Co.', meta: 'Corporate loan analysis · 2026' },
 ];
@@ -60,12 +61,12 @@ export const milestones = [
     tags: ['AutoCAD', 'Blender', 'Process Optimization'],
   },
   {
-    year: '2026–27',
+    year: profile.academicYear,
     type: 'Education',
     title: 'Bachelor of Business Administration',
     place: 'S P Jain School of Global Management · Singapore',
     detail:
-      'First-year finance student studying microeconomics, management and business communication alongside the CFA Institute Research Challenge.',
+      'Expected graduation in 2030. Studying microeconomics, management and business communication alongside the CFA Institute Research Challenge.',
     tags: ['Finance', 'Economics', 'Management'],
   },
   {
@@ -244,7 +245,7 @@ export const qualities = [
     topPercent: 74,
   },
   {
-    id: 'adaptability',
+    id: 'trait-adaptability',
     label: 'Adaptability',
     subtitle: 'Cross-disciplinary flexibility',
     detail:

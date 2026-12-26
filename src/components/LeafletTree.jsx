@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useState } from 'react';
+import SkillGlobe from './SkillGlobe.jsx';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { qualities, skillGroups, skills } from '../data/portfolio.js';
 import { IconChevronDown, IconChevronLeft, IconChevronRight, IconLeaf } from './Icons.jsx';
 import './LeafletTree.css';
@@ -34,6 +35,10 @@ function Evidence({ item }) {
 export default function LeafletTree({ mode = 'all', onModeChange }) {
   const [selectedId, setSelectedId] = useState('corporate-finance');
   const [collapsed, setCollapsed] = useState(false);
+  const chooseNode = useCallback(id => {
+    setSelectedId(id);
+    setCollapsed(false);
+  }, []);
   const selectedRow = useRef(null);
   const revealSelection = useRef(false);
   const visibleBranches = branches.filter(branch => mode === 'all' || branch.kind === mode);
@@ -68,7 +73,7 @@ export default function LeafletTree({ mode = 'all', onModeChange }) {
   }
 
   return (
-    <div className="leaflet-spread skill-explorer">
+    <div className={`leaflet-spread skill-explorer ${currentBranch.kind}`}>
       <div className="leaflet-bar">
         <div className="leaflet-tabs" role="group" aria-label="Show skills or traits">
           {filters.map(([key, label, count]) => (
@@ -148,6 +153,10 @@ export default function LeafletTree({ mode = 'all', onModeChange }) {
 
         <aside className="leaflet-folio" aria-label="Selected example">
           <div className="folio-sticky">
+            {currentBranch.kind === 'skills' && (
+              <SkillGlobe skills={skills} selectedId={active.id}
+                onSelect={chooseNode} />
+            )}
             <div aria-live="polite" aria-atomic="true">
               <div className="folio-copy" key={active.id}>
                 <div className="folio-title-row">

@@ -30,7 +30,7 @@ export default function BodyMap({ selected, onSelect }) {
         <div className="body-map-center">
           <svg
             className="body-silhouette"
-            viewBox="0 0 240 380"
+            viewBox="0 0 240 380" preserveAspectRatio="none"
             role="img"
             aria-label="Abstract geometric silhouette linked to six personal qualities"
           >
@@ -56,14 +56,14 @@ export default function BodyMap({ selected, onSelect }) {
             {/* Stylized silhouette figure */}
             <circle cx="120" cy="54" r="24" fill="url(#navyFigure)" />
             <path
-              d="M93 90 Q120 78 147 90 L166 136 L152 194 L147 262 L156 352 L130 352 L120 272 L110 352 L84 352 L93 262 L88 194 L74 136 Z"
+              d="M105 76 L106 81 Q80 86 75 95 L84 149 L88 174 Q79 210 88 258 L86 338 L78 350 Q75 356 107 353 L116 266 L120 218 L125 266 L133 353 Q165 356 162 350 L154 338 L152 258 Q161 210 152 174 L156 149 L165 95 Q160 86 134 81 L135 76 Z"
               fill="url(#navyFigure)"
             />
             <path
-              d="M80 110 L52 184 L64 192 L92 140 M160 110 L188 184 L176 192 L148 140"
+              d="M82 102 L67 156 L50 211 M158 102 L173 156 L190 211"
               fill="none"
               stroke="#1E3A5F"
-              strokeWidth="15"
+              strokeWidth="19"
               strokeLinecap="round"
             />
             {/* Tailored collar/tie accent echoing Tanush's finance profile */}
@@ -90,10 +90,10 @@ export default function BodyMap({ selected, onSelect }) {
                 const ax = (q.anchorX / 100) * 240;
                 const ay = (q.anchorY / 100) * 380;
                 const edgeX = q.side === 'left' ? 4 : 236;
-                const edgeY = (q.topPercent / 100) * 380 + 14;
+                const edgeY = (q.topPercent / 100) * 380;
                 const isActive = active.id === q.id;
                 return (
-                  <g key={q.id}>
+                  <g key={q.id} className={isActive ? "chosen" : ""}>
                     <path
                       d={`M ${edgeX} ${edgeY} L ${ax} ${ay}`}
                       stroke={isActive ? '#1D4B8F' : '#94A3B8'}
@@ -114,6 +114,12 @@ export default function BodyMap({ selected, onSelect }) {
               })}
             </g>
           </svg>
+          {qualities.map(q => (
+            <button key={q.id} type="button" className="body-node"
+              aria-label={`Select ${q.label}`} aria-pressed={selected === q.id}
+              style={{ left: q.anchorX+'%', top: q.anchorY+'%' }}
+              onClick={() => onSelect(q.id)} />
+          ))}
         </div>
 
         <div className="body-map-side right">
@@ -144,27 +150,11 @@ export default function BodyMap({ selected, onSelect }) {
             {qualities.length}
           </span>
         </div>
-        <h3>{active.label}</h3>
+        <h3 key={selected}>{active.label}</h3>
         <p className="quality-subtitle">{active.subtitle}</p>
         <p className="quality-detail">{active.detail}</p>
 
-        <div className="quality-selector" role="group" aria-label="Select a personal quality">
-          {qualities.map((quality) => {
-            const isActive = active.id === quality.id;
-            return (
-              <button
-                type="button"
-                key={quality.id}
-                className={isActive ? 'is-active' : ''}
-                onClick={() => onSelect(quality.id)}
-                aria-pressed={isActive}
-              >
-                <span className="selector-dot" aria-hidden="true" />
-                {quality.label}
-              </button>
-            );
-          })}
-        </div>
+
       </div>
     </div>
   );
